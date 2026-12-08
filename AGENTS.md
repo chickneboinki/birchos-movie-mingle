@@ -34,3 +34,4 @@ use the editor.
 - Use Cloud Auth and RLS for accounts, progress, and parties; an anonymous playback row keyed by auth ID preserves progress without personal profiles.
 - Resolve movie aliases through verified TMDB IDs and use explicit TMDB provider URLs for ambiguous films, preventing provider-ID confusion.
 - Store the admin passkey only in Secrets and grant roles through authenticated server validation, never browser storage.
+- Keep licensed movie availability separate from embedded-player sources; validate TMDB identity and selected country before showing official viewing links, because an embed loading does not prove licensing or film identity.
