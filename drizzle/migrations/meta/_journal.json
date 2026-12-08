@@ -8,6 +8,13 @@
       "when": 1796758938423,
       "tag": "0000_birchos_accounts_and_parties",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796760085578,
+      "tag": "0001_email_accounts_without_profile_data",
+      "breakpoints": true
     }
   ]
 }

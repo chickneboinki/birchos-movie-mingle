@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Import architecture
+- Keep the target TanStack runtime and generated Cloud integrations; source dependencies must not replace pinned framework versions.
+- Use Cloud Auth and RLS for accounts, progress, and parties; an anonymous playback row keyed by auth ID preserves progress without personal profiles.
+- Resolve movie aliases through verified TMDB IDs and use explicit TMDB provider URLs for ambiguous films, preventing provider-ID confusion.
+- Store the admin passkey only in Secrets and grant roles through authenticated server validation, never browser storage.

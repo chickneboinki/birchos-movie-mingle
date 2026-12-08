@@ -1,3 +1,4 @@
+import { AdminAccess } from "@/components/fx/AdminAccess";
 import { createFileRoute } from "@tanstack/react-router";
 import { Palette, Network, RotateCcw, Check } from "lucide-react";
 import { Shell } from "@/components/fx/Shell";
@@ -34,5 +35,6 @@ function Settings() {
         <p className="text-sm text-muted-foreground mt-5">Some sources may refuse protected playback or proxy connections. Proxy playback may increase loading time.</p>
       </TabsContent>
     </Tabs>
+    <AdminAccess />
   </div></Shell>;
 }

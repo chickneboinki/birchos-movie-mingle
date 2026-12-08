@@ -104,15 +104,5 @@ export function Player({ src, title, frameRef, overlay }: { src: string; title: 
 }
 
 export function ProfileButton() {
-  const [p, setP] = useState<import("@/lib/profiles").ViewerProfile | null>(null);
-  useEffect(() => {
-    const load = () => import("@/lib/profiles").then(m => setP(m.getActiveProfile()));
-    load(); window.addEventListener("birchos-profile", load);
-    return () => window.removeEventListener("birchos-profile", load);
-  }, []);
-  return (
-    <Link to="/profiles" aria-label="Switch profile" title={p ? `${p.name} · Switch profile` : "Profiles"} className="block w-9 h-9 rounded-lg overflow-hidden border border-border bg-secondary/60 shrink-0">
-      {p ? <img src={p.avatar_url} alt="" className="w-full h-full object-cover" /> : null}
-    </Link>
-  );
+  return <Link to="/settings" aria-label="Account settings" title="Account settings" className="grid place-items-center w-9 h-9 rounded-lg border border-border bg-secondary/60 shrink-0"><span aria-hidden>⚙</span></Link>;
 }

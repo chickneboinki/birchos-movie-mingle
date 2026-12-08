@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { isNeZhaQuery, NE_ZHA_MOVIE_IDS } from "./movie-identity";
 
 export type TmdbItem = {
   id: number;
@@ -21,6 +22,18 @@ export const tmdb = createServerFn({ method: "GET" })
   .handler(async ({ data }) => {
     const key = process.env["TMDB_API_KEY"];
     if (!key) throw new Error("TMDB_API_KEY missing");
+    if (data.path === "/search/multi" && isNeZhaQuery(data.params?.["query"] ?? "")) {
+      const films = await Promise.all(NE_ZHA_MOVIE_IDS.map(async id => {
+        const filmUrl = new URL(`https://api.themoviedb.org/3/movie/${id}`);
+        if (key.length <= 40) filmUrl.searchParams.set("api_key", key);
+        const result = await fetch(filmUrl, { headers: key.length > 40 ? { Authorization: `Bearer ${key}` } : {} });
+        if (!result.ok) throw new Error(`TMDB ${result.status}: ${await result.text()}`);
+        const film = await result.json() as Record<string, unknown>;
+        if (film["id"] !== id) throw new Error("Movie identity mismatch");
+        return { ...film, media_type: "movie" };
+      }));
+      return { page: 1, results: films, total_pages: 1, total_results: films.length };
+    }
     const url = new URL(`https://api.themoviedb.org/3${data.path}`);
     const bearer = key.length > 40;
     if (!bearer) url.searchParams.set("api_key", key);

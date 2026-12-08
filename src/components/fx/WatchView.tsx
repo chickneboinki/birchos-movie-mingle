@@ -23,6 +23,8 @@ import { img, Player, Rail, Shell } from "./Shell";
 import { CustomPlayer } from "./CustomPlayer";
 import { customPlayerUrl, type CustomPlayerSource } from "@/lib/custom-player-sources";
 
+import { needsExplicitTmdbMovie } from "@/lib/movie-identity";
+
 const pill = "h-9 px-3.5 rounded-full border border-border bg-secondary/50 backdrop-blur text-[13px] font-bold inline-flex items-center gap-1.5 hover:bg-secondary transition-colors";
 
 export function WatchView({ id, type, src, sub, s, e, nextEpisode, seasonEpisodes, children }: { id: string; type: "movie" | "tv"; src: string; sub?: string; s?: number; e?: number; nextEpisode?: { s: number; e: number } | null; seasonEpisodes?: TmdbEpisodeInput[]; children?: ReactNode }) {
@@ -159,7 +161,7 @@ export function WatchView({ id, type, src, sub, s, e, nextEpisode, seasonEpisode
   });
   // Every title/episode starts on SUB; DUB only plays after the viewer picks it.
   const [audio, setAudio] = useState<"sub" | "dub">("sub");
-  const [source, setSource] = useState<"framextv" | "bingeapi" | "custom">("framextv");
+  const [source, setSource] = useState<"framextv" | "bingeapi" | "custom">(type === "movie" && needsExplicitTmdbMovie(id) ? "custom" : "framextv");
   const [customSource, setCustomSource] = useState<CustomPlayerSource>("autoembed");
   useEffect(() => {
     last.current = { time: 0, duration: 0 };
@@ -179,7 +181,7 @@ export function WatchView({ id, type, src, sub, s, e, nextEpisode, seasonEpisode
     setFullscreenBlocked(result === "unsupported");
     if (result === "unsupported") setIsFull(false);
   };
-  useEffect(() => { setAudio("sub"); setSource("framextv"); }, [id]);
+  useEffect(() => { setAudio("sub"); setSource(type === "movie" && needsExplicitTmdbMovie(id) ? "custom" : "framextv"); }, [id, type]);
   const resolvedDub = resolveShowEpisode(ani.data, {
     mediaType: type,
     seasons: tmdbSeasons,

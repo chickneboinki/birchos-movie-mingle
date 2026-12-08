@@ -154,7 +154,7 @@ function RootComponent() {
       setTimeout(() => {
         void router.invalidate();
         if (event !== "SIGNED_OUT") void queryClient.invalidateQueries();
-        if (event === "SIGNED_IN" && location.pathname === "/auth") void navigate({ to: "/profiles", replace: true });
+        if (event === "SIGNED_IN" && location.pathname === "/auth") void navigate({ to: "/", replace: true });
       }, 0);
     });
     return () => data.subscription.unsubscribe();
@@ -238,25 +238,21 @@ function ImportedPageBridge() {
   return null;
 }
 
-// Sends visitors to sign in, then asks "Who's watching?" once per visit.
+// Hydrate the anonymous playback record, without requiring personal profile data.
 function ProfileGate() {
-  const navigate = useNavigate();
+  const router = useRouter();
+  const path = router.state.location.pathname;
   useEffect(() => {
-    let cancelled = false;
-    const check = async () => {
-      const path = location.pathname;
-      if (path === "/auth" || path === "/profiles") return;
-      const { supabase } = await import("@/integrations/supabase/client");
-      const { chosenThisVisit, getActiveProfile } = await import("@/lib/profiles");
+    let active = true;
+    void (async () => {
       const { data } = await supabase.auth.getUser();
-      if (cancelled) return;
-      if (!data.user) navigate({ to: "/auth", replace: true });
-      else if (!chosenThisVisit() || !getActiveProfile()) navigate({ to: "/profiles", replace: true });
-      else void import("@/lib/progress").then(m => m.pullProgress());
-    };
-    void check();
-    return () => { cancelled = true; };
-  }, [navigate]);
+      if (!active || !data.user) return;
+      setActiveProfile({ id: data.user.id, name: "", avatar_url: "", is_kids: false });
+      const { pullProgress } = await import("@/lib/progress");
+      if (active) await pullProgress();
+    })();
+    return () => { active = false; };
+  }, [path]);
   return null;
 }
 
