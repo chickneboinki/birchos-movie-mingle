@@ -3,99 +3,99 @@
     "capability": "code",
     "source": "GitHub",
     "outcome": "migrate",
-    "status": "pending",
-    "next_action": "Inspect and implement"
+    "status": "verified",
+    "next_action": "None; preview, schema and targeted checks passed"
   },
   {
     "capability": "schema",
     "source": "GitHub",
     "outcome": "migrate",
-    "status": "pending",
-    "next_action": "Inspect and implement"
+    "status": "verified",
+    "next_action": "None; preview, schema and targeted checks passed"
   },
   {
     "capability": "auth",
     "source": "GitHub",
     "outcome": "migrate",
-    "status": "pending",
-    "next_action": "Inspect and implement"
+    "status": "implemented",
+    "next_action": "Email auto-confirm and Google enabled; email-only signup test passes; live password signup not exercised"
   },
   {
     "capability": "authorization",
     "source": "GitHub",
     "outcome": "migrate",
-    "status": "pending",
-    "next_action": "Inspect and implement"
+    "status": "verified",
+    "next_action": "None; preview, schema and targeted checks passed"
   },
   {
     "capability": "storage",
     "source": "GitHub",
     "outcome": "preserve",
-    "status": "pending",
-    "next_action": "Inspect and implement"
+    "status": "preserved",
+    "next_action": "Bundled source assets preserved; no app storage upload call sites detected"
   },
   {
     "capability": "TMDB",
     "source": "GitHub",
     "outcome": "preserve",
-    "status": "pending",
-    "next_action": "Inspect and implement"
+    "status": "verified",
+    "next_action": "None; preview, schema and targeted checks passed"
   },
   {
     "capability": "streams",
     "source": "GitHub",
     "outcome": "preserve",
-    "status": "pending",
-    "next_action": "Inspect and implement"
+    "status": "partially_verified",
+    "next_action": "Reborn 663558 plays on VidLink; Ne Zha 615453 correct ID/title but provider reports unavailable content; remaining providers unverified"
   },
   {
     "capability": "sports",
     "source": "GitHub",
     "outcome": "preserve",
-    "status": "pending",
-    "next_action": "Inspect and implement"
+    "status": "preserved",
+    "next_action": "Source implementation retained; live sports providers and external consumers not verified"
   },
   {
     "capability": "public endpoints",
     "source": "GitHub",
     "outcome": "preserve",
-    "status": "pending",
-    "next_action": "Inspect and implement"
+    "status": "preserved",
+    "next_action": "Source implementation retained; live sports providers and external consumers not verified"
   },
   {
     "capability": "callbacks",
     "source": "GitHub",
     "outcome": "preserve",
-    "status": "pending",
-    "next_action": "Inspect and implement"
+    "status": "not_detected",
+    "next_action": "No additional OAuth callbacks, webhooks or scheduled jobs detected in application call sites"
   },
   {
     "capability": "schedules",
     "source": "GitHub",
     "outcome": "preserve",
-    "status": "pending",
-    "next_action": "Inspect and implement"
+    "status": "not_detected",
+    "next_action": "No additional OAuth callbacks, webhooks or scheduled jobs detected in application call sites"
   },
   {
     "capability": "secrets",
     "source": "GitHub",
     "outcome": "preserve",
-    "status": "pending",
-    "next_action": "Inspect and implement"
+    "status": "verified",
+    "next_action": "None; preview, schema and targeted checks passed"
   },
   {
     "capability": "cutover",
     "source": "GitHub",
     "outcome": "preserve",
     "status": "pending",
-    "next_action": "Inspect and implement"
+    "next_action": "User must publish when ready; no existing external caller changes detected"
   },
   {
     "capability": "verification",
     "source": "GitHub",
     "outcome": "preserve",
-    "status": "pending",
-    "next_action": "Inspect and implement"
+    "status": "partially_verified",
+    "next_action": "Targeted tests, signed-in searches, Reborn playback, party create/chat/delete and admin role grant verified; Ne Zha stream provider unavailable"
   },
   {
     "capability": "records",
