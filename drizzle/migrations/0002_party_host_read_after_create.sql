@@ -1,0 +1,1 @@
+ALTER POLICY "see parties" ON public.watch_parties USING (host_id=auth.uid() OR NOT is_private OR EXISTS(SELECT 1 FROM public.party_members m WHERE m.party_id=watch_parties.id AND m.user_id=auth.uid()));

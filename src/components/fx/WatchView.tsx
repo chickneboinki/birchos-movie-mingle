@@ -162,7 +162,7 @@ export function WatchView({ id, type, src, sub, s, e, nextEpisode, seasonEpisode
   // Every title/episode starts on SUB; DUB only plays after the viewer picks it.
   const [audio, setAudio] = useState<"sub" | "dub">("sub");
   const [source, setSource] = useState<"framextv" | "bingeapi" | "custom">(type === "movie" && needsExplicitTmdbMovie(id) ? "custom" : "framextv");
-  const [customSource, setCustomSource] = useState<CustomPlayerSource>("autoembed");
+  const [customSource, setCustomSource] = useState<CustomPlayerSource>(type === "movie" && needsExplicitTmdbMovie(id) ? "vidlink" : "autoembed");
   useEffect(() => {
     last.current = { time: 0, duration: 0 };
     setPlayTime(0);
@@ -181,7 +181,7 @@ export function WatchView({ id, type, src, sub, s, e, nextEpisode, seasonEpisode
     setFullscreenBlocked(result === "unsupported");
     if (result === "unsupported") setIsFull(false);
   };
-  useEffect(() => { setAudio("sub"); setSource(type === "movie" && needsExplicitTmdbMovie(id) ? "custom" : "framextv"); }, [id, type]);
+  useEffect(() => { setAudio("sub"); setSource(type === "movie" && needsExplicitTmdbMovie(id) ? "custom" : "framextv"); setCustomSource(type === "movie" && needsExplicitTmdbMovie(id) ? "vidlink" : "autoembed"); }, [id, type]);
   const resolvedDub = resolveShowEpisode(ani.data, {
     mediaType: type,
     seasons: tmdbSeasons,

@@ -1,6 +1,8 @@
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
 import { getActiveProfile } from "./profiles";
+import { needsExplicitTmdbMovie } from "./movie-identity";
+import { customPlayerUrl } from "./custom-player-sources";
 
 export type Party = Database["public"]["Tables"]["watch_parties"]["Row"];
 export type PartyMessage = Database["public"]["Tables"]["party_messages"]["Row"];
@@ -13,6 +15,7 @@ export const partySrc = (p: Pick<Party, "media_type" | "media_id" | "season" | "
   // Stored AniList IDs are legacy hints, not season-aware playback addresses.
   // Never load SUB or a guessed episode while the MAL resolver is pending.
   if (p.audio === "dub") return dubUrl ?? null;
+  if (p.media_type === "movie" && needsExplicitTmdbMovie(p.media_id)) return `${customPlayerUrl("vidlink", "movie", p.media_id)}&t=${Math.max(0, Math.floor(at))}`;
   const season = p.season ?? 1;
   const episode = p.episode ?? 1;
   const base = p.media_type === "tv" ? `https://framextv.cc/embed/tv/${p.media_id}/${season}/${episode}` : `https://framextv.cc/embed/${p.media_id}`;
