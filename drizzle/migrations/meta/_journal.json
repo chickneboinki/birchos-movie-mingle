@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796758938423,
+      "tag": "0000_birchos_accounts_and_parties",
+      "breakpoints": true
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+[
+  {
+    "capability": "code",
+    "source": "GitHub",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Inspect and implement"
+  },
+  {
+    "capability": "schema",
+    "source": "GitHub",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Inspect and implement"
+  },
+  {
+    "capability": "auth",
+    "source": "GitHub",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Inspect and implement"
+  },
+  {
+    "capability": "authorization",
+    "source": "GitHub",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Inspect and implement"
+  },
+  {
+    "capability": "storage",
+    "source": "GitHub",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Inspect and implement"
+  },
+  {
+    "capability": "TMDB",
+    "source": "GitHub",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Inspect and implement"
+  },
+  {
+    "capability": "streams",
+    "source": "GitHub",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Inspect and implement"
+  },
+  {
+    "capability": "sports",
+    "source": "GitHub",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Inspect and implement"
+  },
+  {
+    "capability": "public endpoints",
+    "source": "GitHub",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Inspect and implement"
+  },
+  {
+    "capability": "callbacks",
+    "source": "GitHub",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Inspect and implement"
+  },
+  {
+    "capability": "schedules",
+    "source": "GitHub",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Inspect and implement"
+  },
+  {
+    "capability": "secrets",
+    "source": "GitHub",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Inspect and implement"
+  },
+  {
+    "capability": "cutover",
+    "source": "GitHub",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Inspect and implement"
+  },
+  {
+    "capability": "verification",
+    "source": "GitHub",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Inspect and implement"
+  },
+  {
+    "capability": "records",
+    "source": "GitHub",
+    "outcome": "skip",
+    "status": "accepted",
+    "next_action": "None: user explicitly excludes old data"
+  },
+  {
+    "capability": "auth identities",
+    "source": "GitHub",
+    "outcome": "skip",
+    "status": "accepted",
+    "next_action": "None: user explicitly excludes old data"
+  },
+  {
+    "capability": "uploaded file bytes",
+    "source": "GitHub",
+    "outcome": "skip",
+    "status": "accepted",
+    "next_action": "None: user explicitly excludes old data"
+  }
+]
