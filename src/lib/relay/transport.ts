@@ -2,6 +2,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { playerLog, shortUrl } from "@/lib/player-log";
 import { FIRST_SERVER, orderServers } from "@/lib/server-order";
 import { isSportsConfigurationRequest } from "./sports-request";
+import { streamRequestHeaders } from "./headers";
 
 type RawHeaders = [string, string][];
 const NULL_BODY = new Set([101, 103, 204, 205, 304]);
@@ -156,9 +157,7 @@ export class AstraRelayTransport {
     const payload = body == null || method === "GET" || method === "HEAD" ? new Uint8Array(0) : new Uint8Array(await new Response(body).arrayBuffer());
     let list: [string, string][] = Array.isArray(headers) ? headers as [string, string][] : Object.entries(headers ?? {}) as [string, string][];
     // Media CDNs (e.g. sports HLS hosts) return 403 unless the referrer is the embed page.
-    if (embedOrigin && remote.origin !== embedOrigin && !list.some(([n]) => n.toLowerCase() === "referer")) {
-      list = [...list.filter(([n]) => n.toLowerCase() !== "origin"), ["referer", `${embedOrigin}/`], ["origin", embedOrigin]];
-    }
+    list = streamRequestHeaders(list, remote, embedOrigin);
     // The relayed player always sits inside our iframe, but Scramjet labels the
     // top relayed page as a "document". Embeds such as EmbedSE refuse to play
     // unless the request says it is loading inside an iframe.

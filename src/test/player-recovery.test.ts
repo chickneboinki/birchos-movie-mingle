@@ -23,11 +23,21 @@ describe("Error 233404 recovery", () => {
   });
   const signal = (source: Window = window) => window.dispatchEvent(new MessageEvent("message", { source, data: { code: 233404 } }));
 
-  it("matches only the requested error code", () => {
+  it("matches supported playback errors without substring false positives", () => {
     expect(isRecoverablePlayerError({ code: 233404 })).toBe(true);
     expect(isRecoverablePlayerError("Error Code: 233404")).toBe(true);
     expect(isRecoverablePlayerError({ code: 232011 })).toBe(false);
     expect(isRecoverablePlayerError("12334049")).toBe(false);
+  });
+  it.each([233429, 232429, 232403])("stops automatic reloads for blocked or rate-limited error %s", code => {
+    recovery.dispose();
+    const blocked = vi.fn();
+    recovery = createPlayerRecovery({ active: () => active, reload, exhausted, blocked, log: vi.fn() });
+    recovery.attach(window);
+    window.dispatchEvent(new MessageEvent("message", { source: window, data: { code } }));
+    vi.advanceTimersByTime(60000);
+    expect(blocked).toHaveBeenCalledTimes(1);
+    expect(reload).not.toHaveBeenCalled();
   });
   it("coalesces signals and stops after three delayed retries", () => {
     for (const [index, delay] of [2000, 5000, 10000].entries()) {

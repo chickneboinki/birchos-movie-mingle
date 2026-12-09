@@ -296,6 +296,7 @@ export function WatchView({ id, type, src, sub, s, e, nextEpisode, seasonEpisode
               title="BirchOS TV Stream Player"
               frameRef={frameRef}
               overlay={skipOverlay}
+              {...(audio === "dub" ? { onUseSub: () => setAudio("sub") } : {})}
             />
           )}
         </div>

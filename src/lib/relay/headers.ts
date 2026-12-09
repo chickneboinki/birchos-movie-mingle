@@ -20,7 +20,8 @@ export function relayResponseHeaders(headers: Headers): [string, string][] {
     if (name === "content-length" && decoded) return;
     out.push([name, value]);
   });
-  for (const cookie of headers.getSetCookie()) out.push(["set-cookie", cookie]);
+  const cookies = typeof headers.getSetCookie === "function" ? headers.getSetCookie() : headers.get("set-cookie") ? [headers.get("set-cookie") ?? ""] : [];
+  for (const cookie of cookies) out.push(["set-cookie", cookie]);
   return out;
 }
 
@@ -54,4 +55,22 @@ export function upstreamHeaders(entries: [string, string][], appToken: string, a
     if (!headers.has("sec-fetch-site")) headers.set("sec-fetch-site", "cross-site");
   }
   return headers;
+}
+
+/** Keep the selected MegaPlay page's origin consistent for its cross-origin CDN requests. */
+export function streamRequestHeaders(entries: [string, string][], target: URL, embedOrigin: string): [string, string][] {
+  const headers = new Headers(entries);
+  const referrer = headers.get("referer");
+  if (embedOrigin === "https://megaplay.buzz" && target.origin !== embedOrigin) {
+    let providerReferrer = !referrer;
+    try { if (referrer) providerReferrer = new URL(referrer).origin === embedOrigin; } catch { /* Preserve other referrers. */ }
+    if (providerReferrer) {
+      headers.set("referer", `${embedOrigin}/`);
+      headers.set("origin", embedOrigin);
+    }
+  } else if (embedOrigin && target.origin !== embedOrigin && !referrer) {
+    headers.set("referer", `${embedOrigin}/`);
+    headers.set("origin", embedOrigin);
+  }
+  return Array.from(headers.entries());
 }

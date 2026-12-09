@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { upstreamHeaders, relayResponseHeaders } from "@/lib/relay/headers";
+import { upstreamHeaders, relayResponseHeaders, streamRequestHeaders } from "@/lib/relay/headers";
 
 describe("Relay source compatibility", () => {
   it("preserves provider credentials for protected streams", () => {
@@ -21,6 +21,17 @@ describe("Relay source compatibility", () => {
   });
 });
 describe("Relay referrer fallback", () => {
+  it("normalizes MegaPlay CDN referrers while preserving byte ranges", () => {
+    const headers = new Headers(streamRequestHeaders([["referer", "https://megaplay.buzz"], ["range", "bytes=0-1023"]], new URL("https://fetch1.nexabloom.top/master.m3u8"), "https://megaplay.buzz"));
+    expect(headers.get("referer")).toBe("https://megaplay.buzz/");
+    expect(headers.get("origin")).toBe("https://megaplay.buzz");
+    expect(headers.get("range")).toBe("bytes=0-1023");
+  });
+  it("does not replace another nested provider's referrer", () => {
+    const headers = new Headers(streamRequestHeaders([["referer", "https://other.example/player"], ["origin", "https://other.example"]], new URL("https://cdn.example/master.m3u8"), "https://megaplay.buzz"));
+    expect(headers.get("referer")).toBe("https://other.example/player");
+    expect(headers.get("origin")).toBe("https://other.example");
+  });
   it("adds the provider origin as referrer when the frame sent none", () => {
     expect(upstreamHeaders([], "app-token", "app-key", new URL("https://megaplay.buzz/stream/ani/21/1/dub")).get("referer")).toBe("https://megaplay.buzz/");
   });
@@ -30,6 +41,11 @@ describe("Relay referrer fallback", () => {
 });
 
 describe("Safari media response compatibility", () => {
+  it("supports response headers without getSetCookie", () => {
+    const headers = new Headers({ "set-cookie": "source=abc; Path=/", "content-type": "text/html" });
+    Object.defineProperty(headers, "getSetCookie", { value: undefined });
+    expect(relayResponseHeaders(headers)).toContainEqual(["set-cookie", "source=abc; Path=/"]);
+  });
   it("preserves exact partial-video sizes and byte ranges", () => {
     const headers = new Headers(relayResponseHeaders(new Headers({
       "content-type": "video/mp4", "content-length": "1024",

@@ -12,7 +12,7 @@ const needsRelay = (src: string) => src.includes("megaplay.buzz") || src.startsW
 // through Birch Relay. Only YouTube trailers stay direct; they break when rewritten.
 const directOnly = (src: string) => /^https:\/\/([a-z0-9-]+\.)*(youtube-nocookie\.com)\//.test(src);
 
-export function StreamPlayer({ src: rawSrc, title, frameRef, overlay, forceRelay = false, relaySandbox = true, directSandbox = true, connectionMode }: { directSandbox?: boolean; connectionMode?: "direct" | "relay"; relaySandbox?: boolean; src: string; title: string; frameRef?: { current: HTMLIFrameElement | null }; forceRelay?: boolean; overlay?: import("react").ReactNode }) {
+export function StreamPlayer({ src: rawSrc, title, frameRef, overlay, forceRelay = false, relaySandbox = true, directSandbox = true, connectionMode, onUseSub }: { onUseSub?: () => void; directSandbox?: boolean; connectionMode?: "direct" | "relay"; relaySandbox?: boolean; src: string; title: string; frameRef?: { current: HTMLIFrameElement | null }; forceRelay?: boolean; overlay?: import("react").ReactNode }) {
   const src = withPreferredServer(rawSrc);
   const isBinge = src.startsWith("https://bingeapi.st/");
   const prefs = usePreferences();
@@ -20,6 +20,7 @@ export function StreamPlayer({ src: rawSrc, title, frameRef, overlay, forceRelay
   const mode = connectionMode === "direct" ? "none" : connectionMode === "relay" || forceRelay || needsRelay(src) || (prefs.proxy === "birch" && !skipRelay) ? "birch" : "none";
   const ref = useRef<HTMLIFrameElement>(null);
   const [error, setError] = useState("");
+  const [retry, setRetry] = useState(0);
   // Wait for this profile's saved connection choice so a relay viewer never
   // briefly loads the source directly first.
   const [ready, setReady] = useState(false);
@@ -46,12 +47,12 @@ export function StreamPlayer({ src: rawSrc, title, frameRef, overlay, forceRelay
     }, 200);
     const ping = setInterval(() => { void navigator.serviceWorker?.getRegistration("/scramjet/p/").then(reg => reg?.active?.postMessage({ type: "birchos-keepalive" })).catch(() => {}); }, 15000);
     return () => { active = false; clearTimeout(start); stopRecovery?.(); clearInterval(ping); iframe.removeEventListener("load", onLoad); iframe.src = "about:blank"; };
-  }, [src, mode, ready, prefs.proxy, relaySandbox]);
+  }, [src, mode, ready, prefs.proxy, relaySandbox, retry]);
   return <div>
     <div data-player-wrapper className="relative w-full aspect-video rounded-lg overflow-hidden bg-background ring-1 ring-border">
       <iframe key={`${mode}:${src}`} data-stream={src} ref={el => { ref.current = el; if (frameRef) frameRef.current = el; }} title={title} sandbox={mode === "none" && directSandbox && !isBinge ? PLAYER_SANDBOX : undefined} className="absolute inset-0 size-full border-0" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowFullScreen referrerPolicy="origin" />
       {overlay}
-      {error && <div role="alert" className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-background p-5 text-center"><p>{error}</p><Button asChild variant="outline"><Link to="/settings">Connection settings</Link></Button></div>}
+      {error && <div role="alert" className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-background p-5 text-center"><p>{error}</p><div className="flex flex-wrap justify-center gap-2"><Button variant="outline" onClick={() => { setError(""); setRetry(value => value + 1); }}>Retry stream</Button>{onUseSub && <Button variant="outline" onClick={onUseSub}>Use Sub instead</Button>}<Button asChild variant="outline"><Link to="/settings">Connection settings</Link></Button></div></div>}
     </div>
     <PlayerLogs />
   </div>;

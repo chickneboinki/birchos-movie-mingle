@@ -67,7 +67,7 @@ export async function openProxied(iframe: HTMLIFrameElement, url: string, active
   const live = () => !disposed && active();
   const cleanups = new Set<() => void>();
   const clearFrames = () => { for (const cleanup of cleanups) cleanup(); cleanups.clear(); };
-  const recovery = createPlayerRecovery({ active: live, reload: () => { clearFrames(); if (live()) frame.go(url); }, exhausted, log: message => playerLog("warn", message) });
+  const recovery = createPlayerRecovery({ active: live, reload: () => { clearFrames(); if (live()) frame.go(url); }, exhausted, blocked: () => failed?.("This provider blocked or rate-limited the stream. Retry later or choose another source; Dub has not been changed to Sub."), log: message => playerLog("warn", message) });
   type InitEvent = { window: Window; client: NavigationClient; isTopLevel?: boolean };
   type ResponseState = { response: { status?: number; headers: { set: (name: string, value: string) => void } } };
   const runtime = (globalThis as unknown as Record<string, { Tap: { tap: <E, S>(hook: unknown, callback: (event: E, state: S) => void) => void } }>)["$scramjet"];

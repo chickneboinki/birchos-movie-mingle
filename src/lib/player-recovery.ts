@@ -5,7 +5,7 @@ type JWPlayer = {
 };
 
 export function isRecoverablePlayerError(value: unknown): boolean {
-  if (typeof value === "string" || typeof value === "number") return /\b233404\b|^\s*404(?:\s|$)|\bpage not found\b/i.test(String(value));
+  if (typeof value === "string" || typeof value === "number") return /\b(?:233404|233429|232429|232403)\b|^\s*404(?:\s|$)|\bpage not found\b/i.test(String(value));
   if (!value || typeof value !== "object") return false;
   const error = value as PlayerError;
   return isRecoverablePlayerError(error.code) || isRecoverablePlayerError(error.message);
@@ -16,6 +16,7 @@ export function createPlayerRecovery(options: {
   active: () => boolean;
   reload: () => void;
   exhausted: () => void;
+  blocked?: () => void;
   log: (message: string) => void;
 }) {
   const windows = new Map<Window, { doc: Document; cleanup: () => void }>();
@@ -73,6 +74,18 @@ export function createPlayerRecovery(options: {
       options.reload();
     }, delay);
   };
+  const handleError = (error: unknown) => {
+    if (!isRecoverablePlayerError(error)) return;
+    const details = typeof error === "object" && error !== null ? error as PlayerError : { code: error };
+    if (/\b(?:233429|232429|232403)\b/.test(`${String(details.code ?? "")} ${String(details.message ?? "")}`) && options.blocked) {
+      if (!live() || playing()) return;
+      dispose();
+      options.log("Provider blocked or rate-limited playback; automatic retries stopped.");
+      options.blocked();
+      return;
+    }
+    fail();
+  };
 
   const attach = (win: Window, depth = 0) => {
     if (!live() || depth > 4 || (!windows.has(win) && windows.size >= 16)) return;
@@ -82,7 +95,7 @@ export function createPlayerRecovery(options: {
     if (previous?.doc === doc) return;
     previous?.cleanup();
     let jw: JWPlayer | undefined;
-    const onJWError = (error: PlayerError) => { if (isRecoverablePlayerError(error)) fail(); };
+    const onJWError = (error: PlayerError) => handleError(error);
     const updateMedia = (media: HTMLVideoElement | null, eventType: string) => {
       if (!live() || timer !== undefined || !media || media.tagName !== "VIDEO") return;
       if (restoring) {
@@ -126,7 +139,7 @@ export function createPlayerRecovery(options: {
         for (const el of doc.querySelectorAll<HTMLElement>('.jw-error-msg, .jw-error-text')) {
           if (el.closest('[data-ad], .jw-flag-ads')) continue;
           const style = win.getComputedStyle(el);
-          if (el.getClientRects().length && style.visibility !== "hidden" && style.display !== "none" && isRecoverablePlayerError(el.textContent)) fail();
+          if (el.getClientRects().length && style.visibility !== "hidden" && style.display !== "none") handleError(el.textContent);
         }
         if (!jw) {
           const factory = (win as Window & { jwplayer?: () => JWPlayer }).jwplayer;
@@ -150,7 +163,7 @@ export function createPlayerRecovery(options: {
   const message = (event: MessageEvent) => {
     // A code from an unrelated tab, ad or parent must not reload this stream.
     if (![...windows.keys()].some(win => win === event.source)) return;
-    if (isRecoverablePlayerError(event.data)) fail();
+    handleError(event.data);
   };
   window.addEventListener("message", message);
   const dispose = () => {

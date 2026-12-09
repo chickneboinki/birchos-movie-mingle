@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Import architecture
+- Keep Dub selected on provider failures and stop automatic retries on access-denied or rate-limit errors; only the viewer may switch audio, preventing disguised Sub playback and retry floods.
 - Keep the target TanStack runtime and generated Cloud integrations; source dependencies must not replace pinned framework versions.
 - Use Cloud Auth and RLS for accounts, progress, and parties; an anonymous playback row keyed by auth ID preserves progress without personal profiles.
 - Resolve movie aliases through verified TMDB IDs and use explicit TMDB provider URLs for ambiguous films, preventing provider-ID confusion.
