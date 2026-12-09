@@ -36,3 +36,4 @@ use the editor.
 - Store the admin passkey only in Secrets and grant roles through authenticated server validation, never browser storage.
 - Keep licensed movie availability separate from embedded-player sources; validate TMDB identity and selected country before showing official viewing links, because an embed loading does not prove licensing or film identity.
 - Drive shared account controls from the root auth subscription; signed-out visitors get a sign-in link and signed-in visitors get settings and cache-clearing sign-out, avoiding stale account menus.
+- Centralize username credential normalization in account-identity; use the original deterministic synthetic address for username accounts and allow real emails at sign-in to preserve existing accounts.

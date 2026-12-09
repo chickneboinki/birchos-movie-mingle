@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/fx/Shell";
+import { accountLogin } from "@/lib/account-identity";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({ meta: [{ title: "Sign in — BirchOS TV" }, { name: "description", content: "Sign in or create your BirchOS TV account." }, { property: "og:title", content: "Sign in — BirchOS TV" }, { property: "og:description", content: "Sign in or create your BirchOS TV account." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
@@ -13,6 +14,7 @@ export const Route = createFileRoute("/auth")({
 function AuthPage() {
   const navigate = useNavigate();
   const [mode, setMode] = useState<"in" | "up">("in");
+  const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [msg, setMsg] = useState<string | null>(null);
@@ -26,19 +28,19 @@ function AuthPage() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault(); setBusy(true); setMsg(null);
-    const login = email.trim().toLowerCase();
     try {
+      const login = accountLogin(username, mode === "in");
       if (mode === "up") {
-        const { data, error } = await supabase.auth.signUp({ email: login, password, options: { emailRedirectTo: window.location.origin } });
+        const { data, error } = await supabase.auth.signUp({ email: login, password, options: { emailRedirectTo: window.location.origin, data: { username: username.trim().toLowerCase(), contact_email: email.trim() || null } } });
         if (error) setMsg(error.message);
-        else if (!data.session) setMsg("Check your email to confirm your account.");
+        else if (!data.session) setMsg("Account created. Please sign in with your username and password.");
         else navigate({ to: "/", replace: true });
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email: login, password });
-        if (error) setMsg("Wrong email or password.");
+        if (error) setMsg("Wrong username, email, or password.");
         else navigate({ to: "/", replace: true });
       }
-    } catch { setMsg("Could not sign in. Please try again."); }
+    } catch (error) { setMsg(error instanceof Error ? error.message : "Could not sign in. Please try again."); }
     setBusy(false);
   };
   const google = async () => {
@@ -53,8 +55,9 @@ function AuthPage() {
         <h1 className="text-2xl font-black">{mode === "in" ? "Sign in" : "Create your account"}</h1>
         <p className="text-sm text-muted-foreground mt-1">Welcome to BirchOS TV.</p>
         <form onSubmit={submit} className="mt-6 space-y-3">
-          <input type="email" required autoComplete="email" placeholder="Email" value={email} onChange={e => setEmail(e.target.value)} className="w-full rounded-md border border-border bg-background px-4 py-3 text-sm" />
-          <input type="password" required minLength={6} placeholder="Password" value={password} onChange={e => setPassword(e.target.value)} className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm" />
+          <input required autoComplete="username" aria-label={mode === "up" ? "Username" : "Username or email"} placeholder={mode === "up" ? "Username" : "Username or email"} value={username} onChange={e => setUsername(e.target.value)} className="w-full rounded-md border border-border bg-background px-4 py-3 text-sm" />
+          {mode === "up" && <><input type="email" autoComplete="email" aria-label="Email (optional)" placeholder="Email (optional)" value={email} onChange={e => setEmail(e.target.value)} className="w-full rounded-md border border-border bg-background px-4 py-3 text-sm" /><p className="text-xs text-muted-foreground">Keep your password safe. Username accounts do not support email password resets.</p></>}
+          <input type="password" required minLength={6} autoComplete={mode === "up" ? "new-password" : "current-password"} placeholder="Password" value={password} onChange={e => setPassword(e.target.value)} className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm" />
           {msg && <p className="text-sm text-accent">{msg}</p>}
           <Button disabled={busy} className="w-full rounded-xl bg-foreground text-background py-3 font-bold disabled:opacity-60">{mode === "in" ? "Sign in" : "Sign up"}</Button>
         </form>
