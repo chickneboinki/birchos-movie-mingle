@@ -100,8 +100,8 @@ export function Status({ error }: { error?: unknown }) {
   return <p className="py-20 text-center text-muted-foreground">{error ? "Couldn't load titles right now. Please try again." : "Loading…"}</p>;
 }
 
-export function Player({ src, title, frameRef, overlay }: { src: string; title: string; frameRef?: { current: HTMLIFrameElement | null }; overlay?: ReactNode }) {
-  return <StreamPlayer src={src} title={title} {...(frameRef ? { frameRef } : {})} {...(overlay ? { overlay } : {})} />;
+export function Player({ src, title, frameRef, overlay, onUseSub }: { onUseSub?: () => void; src: string; title: string; frameRef?: { current: HTMLIFrameElement | null }; overlay?: ReactNode }) {
+  return <StreamPlayer src={src} title={title} {...(frameRef ? { frameRef } : {})} {...(overlay ? { overlay } : {})} {...(onUseSub ? { onUseSub } : {})} />;
 }
 
 export function ProfileButton() {

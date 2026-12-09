@@ -32,7 +32,15 @@ export function StreamPlayer({ src: rawSrc, title, frameRef, overlay, forceRelay
     clearPlayerLog();
     playerLog("info", `Loading ${shortUrl(src)} (${mode === "birch" ? "Birch Relay" : "direct, pop-ups and redirects blocked"})`);
     if (prefs.proxy === "birch" && mode === "none") playerLog("info", "This source plays directly because it does not work through Birch Relay.");
-    const onLoad = () => { if (active && iframe.src !== "about:blank") playerLog("info", "Player frame loaded"); };
+    const onLoad = () => {
+      if (!active || iframe.src === "about:blank") return;
+      playerLog("info", "Player frame loaded");
+      try {
+        if (iframe.contentDocument?.body?.textContent?.startsWith("Internal Service Worker Error:")) {
+          setError("The stream connection failed. Retry the stream or choose another source.");
+        }
+      } catch { /* Direct cross-origin players expose errors through their own controls. */ }
+    };
     iframe.addEventListener("load", onLoad);
     if (mode === "none") { iframe.src = src; return () => { active = false; iframe.removeEventListener("load", onLoad); iframe.src = "about:blank"; }; }
     let stopRecovery: (() => void) | undefined;

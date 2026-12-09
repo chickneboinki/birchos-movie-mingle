@@ -1,5 +1,6 @@
 # Import tasks
-- [ ] Repair Dub request handling and verify visible recovery for blocked/rate-limited playback
+- [x] Normalize Dub request headers and verify visible recovery while keeping selected audio
+- [ ] Verify successful Dub playback — live relay requests fail during destination validation; provider playback remains unverified
 - [x] Import source while preserving target runtime
 - [x] Apply schema, policies, signup settings and secure admin passkey
 - [x] Fix Ne Zha search and movie identity

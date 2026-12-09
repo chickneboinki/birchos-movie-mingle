@@ -19,6 +19,7 @@ export const Route = createFileRoute("/api/proxy")({ server: { handlers: { POST:
   } } });
   const { data, error } = await client.auth.getClaims(token);
   if (error || !data?.claims?.sub) return new Response("Sign in to use Birch Relay.", { status: 401 });
+  let stage = "request validation";
   try {
     if (request.headers.get("x-astra-framed") !== "1" || Number(request.headers.get("content-length")) > 2_097_152) return new Response("Invalid relay request", { status: 400 });
     // Bound the body while reading, not only after it has consumed memory.
@@ -36,9 +37,11 @@ export const Route = createFileRoute("/api/proxy")({ server: { handlers: { POST:
     if (!isPublicTarget(meta.url) || url.origin === new URL(request.url).origin || !(await publicDns(url.hostname))) return new Response("Blocked destination", { status: 403 });
     const headers = upstreamHeaders(meta.headers, token, key, url);
     const body = ["GET", "HEAD"].includes(meta.method) || buf.length === 4 + len ? null : buf.slice(4 + len).buffer;
+    stage = "upstream fetch";
     const upstream = await fetch(url.href, { method: meta.method, headers, body, redirect: "manual", signal: AbortSignal.timeout(60000) });
     const location = upstream.headers.get("location");
     if (location && !isPublicTarget(new URL(location, url).href)) return new Response("Blocked redirect", { status: 403 });
+    stage = "response headers";
     const out = relayResponseHeaders(upstream.headers);
     const metadata = new TextEncoder().encode(JSON.stringify({ status: upstream.status, statusText: upstream.statusText, headers: out }));
     const prefix = new Uint8Array(4 + metadata.length); new DataView(prefix.buffer).setUint32(0, metadata.length); prefix.set(metadata, 4);
@@ -53,7 +56,7 @@ export const Route = createFileRoute("/api/proxy")({ server: { handlers: { POST:
     return new Response(stream, { headers: { "x-astra-status": "framed", "content-type": "application/octet-stream", "cache-control": "no-store" } });
   } catch (error) {
     // Do not log headers, request bodies, signed stream URLs or account tokens.
-    console.error("Birch Relay request failed", error instanceof Error ? error.name : "UnknownError");
+    console.error("Birch Relay request failed", stage, error instanceof Error ? error.name : "UnknownError");
     return new Response("Birch Relay could not load this source.", { status: 502 });
   }
 } } } });
