@@ -6,6 +6,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Trophy } from "lucide-react";
 import { ContinueRail } from "@/components/fx/ContinueRail";
+import { AccountAccess } from "@/components/fx/AccountAccess";
 import capturedCSS from "../styles/pages/index.css?raw";
 
 export const Route = createFileRoute("/")({
@@ -80,75 +81,7 @@ function Index() {
                     <span className={"\x6dax-lg:\x73r-only"}>Copy</span>
                   </button>
                 </div>
-                <div className="relative shrink-0">
-                  <button className={"relative w-10 h-10 rounded-full p-[1.5px] cursor-pointer transition-transform \x61ctive:\x73cale-95 \x62g-gradient-to-br \x66rom-white/\x355 \x74o-white/[\x30.\x308] \x68over:\x66rom-white/\x380"} aria-expanded={openMenu0 === "observed-1"} onClick={event => { event.preventDefault(); event.stopPropagation(); setOpenMenu0(open => open === "observed-1" ? null : "observed-1"); }} type="button" aria-haspopup="menu" aria-label="Account menu" title="My List, History, wallet" aria-controls="site-import-popup-1">
-                    <span className={"w-full h-full rounded-full \x62g-[#\x316161c] text-fg flex items-center justify-center"}>
-                      <svg className="w-[18px] h-[18px]" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="8" r="5" />
-                        <path d="M20 21a8 8 0 0 0-16 0" />
-                      </svg>
-                    </span>
-                  </button>
-                  <div className={"glass-strong absolute right-0 top-full mt-3 w-[19rem] rounded-2xl p-2 z-50 \x6frigin-top-right \x61nimate-[\x66x-pop_.\x322s_var(\x2d-ease-glass)\x5fboth]"} hidden={openMenu0 === "observed-1" ? undefined : (true)} ref={node => { menuRoot2.current = node; }} style={openMenu0 === "observed-1" ? { transform: "translateY(0px) scale(1)", opacity: "1" } : ({ transform: "translateY(0px) scale(1)", opacity: "1", display: "none" })} role="menu" data-site-import-observed-popup="" id="site-import-popup-1">
-                    <button className={"w-full flex items-center gap-3 p-3 rounded-xl text-left cursor-pointer \x68over:\x62g-white/[\x30.\x307] transition-colors"} type="button" role="menuitem">
-                      <span className={"relative w-10 h-10 rounded-full p-[1.5px] \x62g-gradient-to-br \x66rom-white/\x360 \x74o-white/\x310 shrink-0"}>
-                        <span className={"w-full h-full rounded-full \x62g-[#\x316161c] flex items-center justify-center"}>
-                          <svg className="w-[18px] h-[18px] text-fg" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                            <circle cx="12" cy="8" r="5" />
-                            <path d="M20 21a8 8 0 0 0-16 0" />
-                          </svg>
-                        </span>
-                      </span>
-                      <span className="flex flex-col min-w-0 flex-1">
-                        <span className="text-sm font-bold text-fg">Login with Phantom</span>
-                        <span className="text-xs text-muted">Unlock $XTV holder perks</span>
-                      </span>
-                      <svg className="w-4 h-4 text-faint shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d="m9 18 6-6-6-6" />
-                      </svg>
-                    </button>
-                    <div className={"my-1.5 mx-2 h-px \x62g-white/[\x30.\x307]"} />
-                    <button className={"w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-colors cursor-pointer text-left text-zinc-200 hover:text-fg \x68over:\x62g-white/[\x30.\x307]"} type="button" role="menuitem">
-                      <svg className="w-4 h-4 text-muted shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" />
-                      </svg>
-                      <span>My List</span>
-                    </button>
-                    <button className={"w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-colors cursor-pointer text-left text-zinc-200 hover:text-fg \x68over:\x62g-white/[\x30.\x307]"} type="button" role="menuitem">
-                      <svg className="w-4 h-4 text-muted shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="10" />
-                        <path d="M12 6v6l4 2" />
-                      </svg>
-                      <span>History</span>
-                    </button>
-                    <button className={"w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-colors cursor-pointer text-left text-zinc-200 hover:text-fg \x68over:\x62g-white/[\x30.\x307]"} type="button" role="menuitem">
-                      <svg className="w-4 h-4 text-muted shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d="M12 19h8" />
-                        <path d="m4 17 6-6-6-6" />
-                      </svg>
-                      <span>API &amp; embeds</span>
-                    </button>
-                    <button className={"w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-colors cursor-pointer text-left text-zinc-200 hover:text-fg \x68over:\x62g-white/[\x30.\x307]"} type="button" role="menuitem">
-                      <svg className="w-4 h-4 shrink-0" viewBox="0 0 397 311" fill="currentColor" role="img" aria-hidden="true">
-                        <path d="M64.6 237.9c2.4-2.4 5.7-3.8 9.2-3.8h317.4c5.8 0 8.7 7 4.6 11.1l-62.7 62.7c-2.4 2.4-5.7 3.8-9.2 3.8H6.5c-5.8 0-8.7-7-4.6-11.1l62.7-62.7zM64.6 3.8C67 1.4 70.3 0 73.8 0h317.4c5.8 0 8.7 7 4.6 11.1l-62.7 62.7c-2.4 2.4-5.7 3.8-9.2 3.8H6.5c-5.8 0-8.7-7-4.6-11.1L64.6 3.8zm267.8 115.3c-2.4-2.4-5.7-3.8-9.2-3.8H5.8c-5.8 0-8.7 7-4.6 11.1l62.7 62.7c2.4 2.4 5.7 3.8 9.2 3.8h317.4c5.8 0 8.7-7 4.6-11.1l-62.7-62.7z" />
-                      </svg>
-                      <span>Support with crypto</span>
-                    </button>
-                    <div className={"my-1.5 mx-2 h-px \x62g-white/[\x30.\x307]"} />
-                    <a className={"w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-colors cursor-pointer text-left text-zinc-200 hover:text-fg \x68over:\x62g-white/[\x30.\x307]"} href="https://discord.gg/vPCHZ6PgRX" rel="noopener noreferrer" role="menuitem" target="_blank" title="Join Discord community">
-                      <svg className={"\x66ill-current w-4 h-4 text-muted shrink-0"} viewBox="0 0 127.14 96.36">
-                        <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a74.77,74.77,0,0,0,64.3,0c.87.69,1.76,1.37,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1,105.25,105.25,0,0,0,32.19-16.14c2.64-27.38-4.51-51.11-18.88-72.15ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,45.89,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,45.89,96.12,53,91.08,65.69,84.69,65.69Z" />
-                      </svg>
-                      <span>Discord</span>
-                    </a>
-                    <a className={"w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-colors cursor-pointer text-left text-zinc-200 hover:text-fg \x68over:\x62g-white/[\x30.\x307]"} href="https://x.com/BirchOS TV" rel="noopener noreferrer" role="menuitem" target="_blank" title="Follow on X (@BirchOS TV)">
-                      <svg className="w-4 h-4 text-muted shrink-0" viewBox="0 0 24 24" fill="currentColor" role="img" aria-hidden="true">
-                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                      </svg>
-                      <span>Follow on X</span>
-                    </a>
-                  </div>
-                </div>
+                <AccountAccess />
               </div>
             </div>
           </header>

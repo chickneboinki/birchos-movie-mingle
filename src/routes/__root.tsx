@@ -19,6 +19,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { isBirchLauncher } from "@/lib/launcher";
 import { supabase } from "@/integrations/supabase/client";
 import { setActiveProfile } from "@/lib/profiles";
+import { AccountContext } from "@/components/fx/AccountAccess";
 
 function NotFoundComponent() {
   return (
@@ -142,8 +143,10 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
   const navigate = useNavigate();
+  const [signedIn, setSignedIn] = useState<boolean | null>(null);
   useEffect(() => {
-    const { data } = supabase.auth.onAuthStateChange((event) => {
+    const { data } = supabase.auth.onAuthStateChange((event, session) => {
+      setSignedIn(Boolean(session?.user));
       if (!["SIGNED_IN", "SIGNED_OUT", "USER_UPDATED"].includes(event)) return;
       if (event === "SIGNED_OUT") {
         void queryClient.cancelQueries();
@@ -165,6 +168,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <AccountContext.Provider value={signedIn}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
       <ImportedPageBridge />
@@ -172,6 +176,7 @@ function RootComponent() {
       <FullscreenButton />
       <Personalization />
       <Toaster position="top-center" />
+      </AccountContext.Provider>
     </QueryClientProvider>
   );
 }

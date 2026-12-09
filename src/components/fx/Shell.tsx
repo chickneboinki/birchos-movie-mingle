@@ -2,6 +2,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { TmdbItem } from "@/lib/tmdb.functions";
 import { StreamPlayer } from "./StreamPlayer";
+import { AccountAccess } from "./AccountAccess";
 
 export const img = (p?: string | null, size = "w500") => (p ? `https://image.tmdb.org/t/p/${size}${p}` : "");
 
@@ -104,5 +105,5 @@ export function Player({ src, title, frameRef, overlay }: { src: string; title: 
 }
 
 export function ProfileButton() {
-  return <Link to="/settings" aria-label="Account settings" title="Account settings" className="grid place-items-center w-9 h-9 rounded-lg border border-border bg-secondary/60 shrink-0"><span aria-hidden>⚙</span></Link>;
+  return <AccountAccess />;
 }
