@@ -31,6 +31,8 @@ use the editor.
 
 ## Import architecture
 - Keep custom-player media lifecycle in useCustomPlayerMedia and capability adapters in custom-player-media; expose only quality/audio tracks reported by the current video, and preserve provider controls for inaccessible embeds rather than inventing capabilities or source identities.
+- Own native HTML5/HLS attachment and cleanup in NativePlayerVideo; keep historical provider aliases separate from executable source adapters and label missing resolvers explicitly, because a researched name or responding embed does not prove direct playback availability.
+- Resolve VidRock through its fixed public endpoints and browser-published URL envelope format in a server function; bound response sizes and stop on denied/rate-limited requests, because direct playback must not depend on FrameXTV or become an arbitrary URL proxy.
 - Keep Dub selected on provider failures and stop automatic retries on access-denied or rate-limit errors; only the viewer may switch audio, preventing disguised Sub playback and retry floods.
 - Keep the target TanStack runtime and generated Cloud integrations; source dependencies must not replace pinned framework versions.
 - Use Cloud Auth and RLS for accounts, progress, and parties; an anonymous playback row keyed by auth ID preserves progress without personal profiles.

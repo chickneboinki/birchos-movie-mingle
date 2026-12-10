@@ -3,7 +3,7 @@ import { findPlayerVideo } from "@/lib/custom-player-sources";
 import { clampSeek, mediaAdapter, type MediaChoice } from "@/lib/custom-player-media";
 
 const EMPTY = { time: 0, duration: 0, paused: true, volume: 1, muted: false, rate: 1, buffered: 0, width: 0, height: 0, dropped: 0, waiting: false };
-export function useCustomPlayerMedia(src: string, frameRef: { current: HTMLIFrameElement | null }, mode: string) {
+export function useCustomPlayerMedia(src: string, frameRef: { current: HTMLIFrameElement | null }, mode: string, directRef?: { current: HTMLVideoElement | null }) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const releaseRef = useRef<(() => void) | undefined>(undefined);
   const [media, setMedia] = useState(EMPTY);
@@ -25,7 +25,7 @@ export function useCustomPlayerMedia(src: string, frameRef: { current: HTMLIFram
     setReady(false); setNative(false); setMedia(EMPTY); setQualities([]); setAudio([]); setCaptions([]);
     let release: (() => void) | undefined;
     const scan = () => {
-      const video = findPlayerVideo(frameRef.current?.contentWindow ?? null);
+      const video = directRef?.current ?? findPlayerVideo(frameRef.current?.contentWindow ?? null);
       if (video === videoRef.current) return;
       release?.(); release = undefined; videoRef.current = video; setReady(false);
       if (!video) return;
@@ -46,7 +46,7 @@ export function useCustomPlayerMedia(src: string, frameRef: { current: HTMLIFram
       style.textContent = ".jw-controlbar,.jw-display,.vjs-control-bar,.vjs-big-play-button,.plyr__controls,.plyr__control--overlaid{display:none!important}";
       let replaced = false;
       const takeControl = () => {
-        if (replaced || video.paused || video.currentTime <= 0 || videoRef.current !== video) return;
+        if (replaced || (!directRef && (video.paused || video.currentTime <= 0)) || videoRef.current !== video) return;
         replaced = true; video.controls = false; video.ownerDocument.head.appendChild(style);
         video.volume = preferences.current.volume; video.playbackRate = preferences.current.rate; video.preservesPitch = true;
         Array.from(video.textTracks).forEach(track => { if ((track.kind === "subtitles" || track.kind === "captions") && track.mode === "showing") track.mode = "hidden"; });
@@ -63,9 +63,9 @@ export function useCustomPlayerMedia(src: string, frameRef: { current: HTMLIFram
       };
       releaseRef.current = release;
     };
-    const timer = setInterval(scan, 750); scan();
+    const timer = setInterval(scan, directRef ? 100 : 750); scan();
     return () => { clearInterval(timer); release?.(); releaseRef.current = undefined; videoRef.current = null; };
-  }, [src, frameRef, mode]);
+  }, [src, frameRef, mode, directRef]);
 
   const refresh = () => videoRef.current?.dispatchEvent(new Event("timeupdate"));
   return {

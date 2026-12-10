@@ -9,6 +9,9 @@ describe("custom player sources", () => {
     ["vidlink", "https://vidlink.pro/movie/550?autoplay=true&nextButton=false", "https://vidlink.pro/tv/1399/2/5?autoplay=true&nextButton=false"],
     ["embed-api", "https://embed-api.stream/embed/movie/550?autoplay=1&auto_play=1", "https://embed-api.stream/embed/tv/1399/2/5?autoplay=1&auto_play=1"],
     ["vidsrc-su", "https://vidsrc.su/embed/movie/550?autoplay=true&autonextepisode=false", "https://vidsrc.su/embed/tv/1399/2/5?autoplay=true&autonextepisode=false"],
+    ["cinejoy", "https://cinejoy.pk/embed/550", "https://cinejoy.pk/embed/tv/1399/2/5"],
+    ["videasy", "https://player.videasy.to/movie/550", "https://player.videasy.to/tv/1399/2/5"],
+    ["vidrock", "https://vidrock.to/movie/550", "https://vidrock.to/tv/1399/2/5"],
   ];
   for (const source of CUSTOM_PLAYER_SOURCES) {
     it(`uses ${source.label} for the selected movie and episode`, () => {

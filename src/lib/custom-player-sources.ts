@@ -6,6 +6,9 @@ export const CUSTOM_PLAYER_SOURCES = [
   { id: "vidlink", label: "VidLink Pro" },
   { id: "embed-api", label: "Embed-API" },
   { id: "vidsrc-su", label: "VidSrc SU" },
+  { id: "cinejoy", label: "CineJoy" },
+  { id: "videasy", label: "Videasy" },
+  { id: "vidrock", label: "VidRock" },
 ] as const;
 export type CustomPlayerSource = typeof CUSTOM_PLAYER_SOURCES[number]["id"];
 
@@ -19,6 +22,9 @@ export function customPlayerUrl(source: CustomPlayerSource, type: "movie" | "tv"
     case "vidlink": return `https://vidlink.pro/${suffix}?autoplay=true&nextButton=false`;
     case "embed-api": return `https://embed-api.stream/embed/${suffix}?autoplay=1&auto_play=1`;
     case "vidsrc-su": return `https://vidsrc.su/embed/${suffix}?autoplay=true&autonextepisode=false`;
+    case "cinejoy": return type === "movie" ? `https://cinejoy.pk/embed/${encodeURIComponent(id)}` : `https://cinejoy.pk/embed/tv/${encodeURIComponent(id)}/${season}/${episode}`;
+    case "videasy": return `https://player.videasy.to/${suffix}`;
+    case "vidrock": return `https://vidrock.to/${suffix}`;
   }
 }
 
