@@ -44,3 +44,34 @@ it("controls only the current video and releases it on source changes", async ()
   view.unmount();
   expect(video.controls).toBe(true);
 });
+
+it("switches real quality and audio tracks, renders synced captions, and seeks with the keyboard", async () => {
+  vi.useFakeTimers();
+  const frameRef: { current: HTMLIFrameElement | null } = { current: null };
+  render(<CustomPlayer src="https://autoembed.co/movie/tmdb/550" title="Movie" source="autoembed" onSourceChange={vi.fn()} onFullscreen={vi.fn()} frameRef={frameRef} />);
+  const doc = frameRef.current?.contentDocument;
+  if (!doc) throw new Error("Missing current player document");
+  const video = doc.createElement("video");
+  Object.defineProperty(video, "duration", { value: 120 });
+  Object.defineProperty(video, "paused", { value: false });
+  const caption = { kind: "subtitles", label: "English", mode: "showing", cues: [{ startTime: 1, endTime: 8, text: "Hello world" }] };
+  Object.defineProperty(video, "textTracks", { value: Object.assign([caption], { addEventListener: vi.fn(), removeEventListener: vi.fn() }) });
+  const hls = { media: video, levels: [{ height: 720 }, { height: 1080 }], currentLevel: -1, loadLevel: -1, audioTracks: [{ name: "English Dub" }, { name: "Japanese" }], audioTrack: 0 };
+  Object.assign(video, { hls }); video.currentTime = 2; doc.body.appendChild(video);
+  await act(async () => { await vi.advanceTimersByTimeAsync(750); });
+  expect(screen.getByText("Hello world")).toBeTruthy();
+  expect(caption.mode).toBe("hidden");
+  fireEvent.click(screen.getByRole("button", { name: "Quality", exact: true }));
+  fireEvent.click(screen.getByRole("button", { name: "1080p" }));
+  expect(hls.currentLevel).toBe(1);
+  expect(hls.audioTrack).toBe(0);
+  fireEvent.click(screen.getByRole("button", { name: "Audio language", exact: true }));
+  fireEvent.click(screen.getByRole("button", { name: "Japanese" }));
+  expect(hls.audioTrack).toBe(1);
+  fireEvent.keyDown(screen.getByRole("region", { name: "Custom video player" }), { key: "ArrowRight" });
+  expect(video.currentTime).toBe(7);
+  fireEvent.click(screen.getByRole("button", { name: "Subtitles", exact: true }));
+  fireEvent.click(screen.getByRole("button", { name: "Off" }));
+  expect(caption.mode).toBe("disabled");
+  expect(screen.queryByText("Hello world")).toBeNull();
+});

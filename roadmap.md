@@ -1,4 +1,5 @@
 # Import tasks
+- [ ] Replace the existing Custom Player with capability-aware quality, audio, captions, speed, navigation, and diagnostics controls
 - [x] Normalize Dub request headers and verify visible recovery while keeping selected audio
 - [ ] Verify successful Dub playback — live relay requests fail during destination validation; provider playback remains unverified
 - [x] Import source while preserving target runtime

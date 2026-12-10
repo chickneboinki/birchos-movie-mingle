@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Import architecture
+- Keep custom-player media lifecycle in useCustomPlayerMedia and capability adapters in custom-player-media; expose only quality/audio tracks reported by the current video, and preserve provider controls for inaccessible embeds rather than inventing capabilities or source identities.
 - Keep Dub selected on provider failures and stop automatic retries on access-denied or rate-limit errors; only the viewer may switch audio, preventing disguised Sub playback and retry floods.
 - Keep the target TanStack runtime and generated Cloud integrations; source dependencies must not replace pinned framework versions.
 - Use Cloud Auth and RLS for accounts, progress, and parties; an anonymous playback row keyed by auth ID preserves progress without personal profiles.
