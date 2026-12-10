@@ -39,7 +39,7 @@ export function CustomPlayer({ src, title, source, onSourceChange, frameRef, onF
   const gesture = useRef({ x: 0, y: 0, volume: 1, brightness: 1 });
   const brightness = useRef(1);
   const selected = CUSTOM_PLAYER_SOURCES.find(item => item.id === source);
-  useEffect(() => { setPanel(null); setNotice(""); setLocalCaptions([]); setLocalEnabled(false); setCaptionFilename(""); setCaptionText(""); }, [src]);
+  useEffect(() => { clearTimeout(clickTimer.current); setPanel(null); setNotice(""); setLocalCaptions([]); setLocalEnabled(false); setCaptionFilename(""); setCaptionText(""); }, [src]);
   useEffect(() => () => { clearTimeout(timer.current); clearTimeout(clickTimer.current); }, []);
   useEffect(() => {
     const video = videoRef.current;

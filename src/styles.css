@@ -23,7 +23,7 @@
 [data-color="yellow"] { --caption-color: var(--caption-yellow); }
 [data-color="cyan"] { --caption-color: var(--caption-cyan); }
 [data-color="green"] { --caption-color: var(--caption-green); }
-.birch-captions { color: var(--caption-color); font-size: 18px; line-height: 1.5; bottom: 5.5rem; }
+.birch-captions { color: var(--caption-color); font-size: 18px; line-height: 1.5; bottom: 5.5rem; overflow-wrap: anywhere; }
 .birch-captions[data-size="small"] { font-size: 14px; }
 .birch-captions[data-size="large"] { font-size: 24px; }
 .birch-captions[data-size="extra-large"] { font-size: 30px; }
