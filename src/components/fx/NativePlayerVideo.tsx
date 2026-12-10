@@ -12,17 +12,18 @@ export function NativePlayerVideo({ src, videoRef, onError, startAt, forceHls = 
     if (!video) return;
     let disposed = false;
     let hls: Hls | undefined;
+    let failed = false;
     let restored = false;
     const restore = () => {
       if (restored || !Number.isFinite(video.duration)) return;
       restored = true;
       if (startAt > 0) video.currentTime = Math.min(startAt, Math.max(0, video.duration - 1));
     };
-    const fail = () => errorRef.current("Direct video could not play. The source may be unavailable or may not permit playback here.");
+    const fail = () => { if (!disposed) errorRef.current("Direct video could not play. The source may be unavailable or may not permit playback here."); };
     video.addEventListener("loadedmetadata", restore);
     video.addEventListener("error", fail);
     async function load(video: HTMLVideoElement) {
-      if ((!forceHls && !/\.m3u8(?:\?|$)/i.test(src)) || video.canPlayType("application/vnd.apple.mpegurl")) {
+      if (!forceHls && !/\.m3u8(?:\?|$)/i.test(src)) {
         video.src = src;
         video.load();
         return;
@@ -30,7 +31,10 @@ export function NativePlayerVideo({ src, videoRef, onError, startAt, forceHls = 
       try {
         const { default: Engine } = await import("hls.js");
         if (disposed) return;
-        if (!Engine.isSupported()) { errorRef.current("HLS playback is unavailable in this browser."); return; }
+        if (!Engine.isSupported()) {
+          if (video.canPlayType("application/vnd.apple.mpegurl")) { video.src = src; video.load(); return; }
+          errorRef.current("HLS playback is unavailable in this browser."); return;
+        }
         hls = new Engine({ maxBufferLength: 30, manifestLoadingMaxRetry: 0, levelLoadingMaxRetry: 0, fragLoadingMaxRetry: 0 });
         Object.assign(video, { hls });
         hls.attachMedia(video);
@@ -39,8 +43,10 @@ export function NativePlayerVideo({ src, videoRef, onError, startAt, forceHls = 
         hls.on(Engine.Events.AUDIO_TRACKS_UPDATED, () => video.dispatchEvent(new Event("timeupdate")));
         hls.on(Engine.Events.LEVEL_SWITCHED, () => video.dispatchEvent(new Event("timeupdate")));
         hls.on(Engine.Events.ERROR, (_event, data) => {
+          if (disposed || failed) return;
           const status = data.response?.code;
           if (status === 401 || status === 403 || status === 429 || data.fatal) {
+            failed = true;
             hls?.stopLoad();
             errorRef.current(status === 429 ? "Direct source is rate-limited. Retry later or choose another source." : status === 401 || status === 403 ? "Direct source denied playback. Choose another source; your audio selection has not changed." : "Direct stream failed. Retry or choose another source.");
           }

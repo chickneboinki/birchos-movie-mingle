@@ -1,5 +1,6 @@
 # Import tasks
-- [ ] Upgrade Custom Player with independent provider catalog, native HLS/video engine, visible controls and playback validation
+- [x] Upgrade Custom Player with 35 researched provider entries, independent VidRock resolution, native HLS/video, visible controls and verified uploaded-video playback, speed, captions and mobile layout
+- [ ] Verify live provider playback and connect remaining independent adapters — VidRock streams fail or deny playback; other researched sources have no verified independent resolver endpoints
 - [x] Replace the existing Custom Player with capability-aware quality, audio, captions, speed, navigation, and diagnostics controls; verified controls with a playable fixture and preserved native controls for inaccessible providers
 - [x] Normalize Dub request headers and verify visible recovery while keeping selected audio
 - [ ] Verify successful Dub playback — live relay requests fail during destination validation; provider playback remains unverified

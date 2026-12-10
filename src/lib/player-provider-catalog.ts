@@ -1,6 +1,6 @@
 /** Historical aliases are research leads, not proof of an available stream. */
 export const PLAYER_PROVIDER_CATALOG = [
-  { id: "cinejoy", label: "CineJoy", alias: "Super Barbarian XVI", origin: "https://cinejoy.pk", embed: true },
+  { id: "cinejoy", label: "CineJoy", alias: "Super Barbarian XVI", origin: "https://cinejoy.pk" },
   { id: "flixer", label: "Flixer / FlixHQ", alias: "Royal Champion I", origin: "https://flixer.gd" },
   { id: "vidlink", label: "VidLink Pro", alias: "Headhunter / Electro Wizard", origin: "https://vidlink.pro", embed: true },
   { id: "videasy", label: "Videasy", alias: "Valkyrie", origin: "https://player.videasy.to", embed: true },

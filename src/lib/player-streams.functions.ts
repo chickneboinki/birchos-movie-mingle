@@ -33,7 +33,7 @@ export const resolveNativeStreams = createServerFn({ method: "GET" })
       const payloadText = await read(`https://vidrock.to/api/${suffix}`, 128000);
       const payload: unknown = JSON.parse(payloadText);
       if (!payload || typeof payload !== "object" || Array.isArray(payload)) return fail("VidRock returned no stream list.");
-      const html = await read("https://vidrock.to/", 128000);
+      const html = await read("https://vidrock.to/", 2000000);
       const asset = html.match(/src=["'](\/assets\/index-[\w-]+\.js)["']/)?.[1];
       if (!asset) return fail("VidRock changed its public player format.");
       const script = await read(`https://vidrock.to${asset}`, 4000000);

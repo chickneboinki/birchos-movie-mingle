@@ -2,6 +2,7 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, expect, it, vi } from "vitest";
 import { CustomPlayer } from "@/components/fx/CustomPlayer";
 
+vi.mock("@tanstack/react-start", () => ({ useServerFn: (fn: unknown) => fn, createServerFn: () => ({ inputValidator: () => ({ handler: (fn: unknown) => fn }) }) }));
 vi.mock("@/lib/progress", () => ({ fmt: (time: number) => String(Math.floor(time)) }));
 vi.mock("@/components/ui/slider", () => ({ Slider: () => null }));
 vi.mock("@/components/fx/StreamPlayer", () => ({
